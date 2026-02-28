@@ -127,9 +127,9 @@ const PIZZAS_ESPECIAIS = [
         type: "pizza", prices: { P: 72.90, M: 91.90, G: 107.90 }
     },
     {
-        id: 23, name: "Pizza Holy", category: "Pizzas Especiais",
+        id: 23, name: "Pizza Catellani", category: "Pizzas Especiais",
         desc: "Molho, frango desfiado, cheddar, milho, muçarela, bacon, orégano.",
-        img: "assets/Holy.webp",
+        img: "assets/Catellani.webp",
         type: "pizza", prices: { P: 60.90, M: 68.90, G: 84.90 }
     },
     {
@@ -323,14 +323,14 @@ let checkoutData = {
 // ==========================================
 const loadCart = () => {
     try {
-        const saved = localStorage.getItem('holy-cart');
+        const saved = localStorage.getItem('catellani-cart');
         if (saved) cart = JSON.parse(saved);
         updateCartUI();
     } catch (e) { console.warn("LocaleStorage unavailable"); }
 };
 
 const saveCart = () => {
-    try { localStorage.setItem('holy-cart', JSON.stringify(cart)); } catch (e) { }
+    try { localStorage.setItem('catellani-cart', JSON.stringify(cart)); } catch (e) { }
 };
 
 const formatCurrency = (val) => new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(val);
@@ -443,7 +443,7 @@ const renderPizzaCard = (pizza) => {
         </div>
         <div class="pizza-img-container shadow-inner">
             <img src="${pizza.img}" alt="${pizza.name}" class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500" 
-                 onerror="this.src='assets/logoholy.webp'">
+                 onerror="this.src='assets/Catellani.webp'">
         </div>
     `;
     return card;
@@ -468,7 +468,7 @@ const renderDrinkCard = (drink) => {
         </div>
         <div class="pizza-img-container shadow-inner">
             <img src="${drink.img}" alt="${drink.name}" class="w-full h-full object-cover transition-transform group-hover:scale-110 duration-500"
-                 onerror="this.src='assets/logoholy.webp'">
+                 onerror="this.src='assets/Catellani.webp'">
         </div>
     `;
     return card;
@@ -520,7 +520,7 @@ function renderHalfFlavors() {
         <div onclick="selectFlavor(${pizza.id})" id="flavor-card-${pizza.id}" class="flavor-card shadow-sm">
             <div class="flavor-card-img-container">
                 <img src="${pizza.img}" alt="${pizza.name}" class="flavor-card-img" 
-                     onerror="this.src='assets/logoholy.webp'">
+                     onerror="this.src='assets/Catellani.webp'">
             </div>
             <div class="flavor-card-body">
                 <span class="flavor-card-name">${pizza.name}</span>
@@ -677,7 +677,7 @@ function openProductModal(item) {
     // Preencher dados básicos
     modalImg.src = item.img;
     modalImg.onerror = () => {
-        modalImg.src = 'assets/logoholy.webp';
+        modalImg.src = 'assets/Catellani.webp';
     };
     modalName.textContent = item.name.toUpperCase();
     modalDesc.textContent = item.desc;
@@ -844,7 +844,7 @@ document.getElementById('modal-add-btn').onclick = () => {
 
 const renderHalfCard = () => {
     const card = document.createElement('div');
-    card.className = "half-card-full bg-black rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-6 text-white cursor-pointer hover:bg-gray-900 transition-all shadow-xl relative overflow-hidden group col-span-1 md:col-span-2";
+    card.className = "half-card-full bg-red-600 rounded-3xl p-6 md:p-10 flex flex-col md:flex-row items-center gap-6 text-white cursor-pointer hover:bg-red-700 transition-all shadow-xl relative overflow-hidden group col-span-1 md:col-span-2";
     card.onclick = openHalfModal;
 
     card.innerHTML = `
@@ -1131,7 +1131,7 @@ function sendToWhatsApp() {
     msg += `*• Pagamento:* ${checkoutData.paymentMethod}\n\n`;
 
     msg += `*--------------------------*\n`;
-    msg += `_Holy agradece a preferência!_ 🔥`;
+    msg += `Catellani agradece a preferência! 🔥`;
 
     // A forma mais robusta de abrir no WhatsApp
     const url = `https://api.whatsapp.com/send?phone=5516992640814&text=${encodeURIComponent(msg)}`;
@@ -1159,9 +1159,21 @@ window.onload = function () {
         if (scrollY > 50) {
             header.classList.add('scrolled');
             if (categoriesBar) categoriesBar.classList.add('scrolled');
+
+            // Ajuste de cores para contraste no scroll (navbar branca)
+            const title = header.querySelector('.site-title');
+            const icon = header.querySelector('.site-cart-icon');
+            if (title) { title.classList.remove('text-white'); title.classList.add('text-black'); }
+            if (icon) { icon.classList.remove('text-white'); icon.classList.add('text-black'); }
         } else {
             header.classList.remove('scrolled');
             if (categoriesBar) categoriesBar.classList.remove('scrolled');
+
+            // Ajuste de cores para contraste no topo (navbar transparente)
+            const title = header.querySelector('.site-title');
+            const icon = header.querySelector('.site-cart-icon');
+            if (title) { title.classList.remove('text-black'); title.classList.add('text-white'); }
+            if (icon) { icon.classList.remove('text-black'); icon.classList.add('text-white'); }
         }
 
         // Active State Sync
@@ -1207,10 +1219,9 @@ window.onload = function () {
 
         // Timeline da animação
         const tl = gsap.timeline({
-            paused: true,
-            delay: 0.2, // delay={0.2}
+            delay: 0.2,
             onComplete: () => {
-                // Inicia o bounce infinito diretamente via GSAP para evitar conflitos com estilos inline
+                // Inicia o bounce infinito
                 gsap.to(ctaBtn, {
                     y: -10,
                     duration: 1.5,
@@ -1225,17 +1236,9 @@ window.onload = function () {
         tl.to(ctaBtn, {
             y: 0,
             scale: 1,
-            opacity: 1, // animateOpacity={true}
-            duration: 2, // duration={3}
-            ease: "power3.out" // ease="power3.out"
-        });
-
-        // ScrollTrigger para disparar quando visível
-        ScrollTrigger.create({
-            trigger: ctaBtn,
-            start: "top 90%", // threshold={0.1} => 90% view
-            once: true,
-            onEnter: () => tl.play()
+            opacity: 1,
+            duration: 2,
+            ease: "power3.out"
         });
     }
 };

@@ -1,27 +1,27 @@
 @import 'tailwindcss';
 
-/* Custom Styles - Holy - Pizza Napolitana */
+/* Custom Styles - Catellani - Pizzaria */
 
 :root {
-    --brand-primary: #000000;
-    --brand-dark: #111827;
+    --brand-primary: #e11d48;
+    --brand-dark: #b91c1c;
     --bg-white: #ffffff;
 }
 
 @theme {
     --color-orange-50: #ffffff;
-    --color-orange-100: #f9fafb;
-    --color-orange-200: #f3f4f6;
-    --color-orange-300: #e5e7eb;
-    --color-orange-400: #d1d5db;
-    --color-orange-500: #111827;
-    --color-orange-600: #000000;
-    --color-orange-700: #000000;
-    --color-orange-800: #000000;
-    --color-orange-900: #000000;
+    --color-orange-100: #fefce8;
+    --color-orange-200: #fef08a;
+    --color-orange-300: #fde047;
+    --color-orange-400: #facc15;
+    --color-orange-500: #facc15;
+    --color-orange-600: #e11d48;
+    --color-orange-700: #be123c;
+    --color-orange-800: #9f1239;
+    --color-orange-900: #881337;
     
-    --color-red-600: #111827;
-    --color-red-500: #1f2937;
+    --color-red-600: #b91c1c;
+    --color-red-500: #ef4444;
 
     --font-serif: 'Playfair Display', serif;
 }
@@ -71,6 +71,17 @@ h1, h2, h3, .serif-font {
 @keyframes bounceDown {
     0%, 100% { transform: translateY(0); }
     50% { transform: translateY(8px); }
+}
+
+/* Classes de cor para consistência (Catellani) */
+.bg-yellow-brand {
+    background-color: #facc15 !important;
+}
+.hover-bg-yellow-brand-hover:hover {
+    background-color: #eab308 !important;
+}
+.text-black-brand {
+    color: #000000 !important;
 }
 
 /* ==========================================
@@ -315,7 +326,7 @@ h1, h2, h3, .serif-font {
 }
 
 /* ==========================================
-   NOVO SISTEMA DE MODAIS (HOLY)
+   NOVO SISTEMA DE MODAIS (CATELLANI)
 ========================================== */
 
 .modal-header-fixed {
@@ -386,11 +397,16 @@ h1, h2, h3, .serif-font {
     transform: translateY(-2px);
 }
 
-.flavor-card.selected-1, 
+.flavor-card.selected-1 {
+    border-color: #b91c1c;
+    background-color: #fff1f2;
+    box-shadow: 0 8px 20px rgba(185, 28, 28, 0.15);
+}
+
 .flavor-card.selected-2 {
-    border-color: #000000;
-    background-color: #ffffff;
-    box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+    border-color: #facc15;
+    background-color: #fefce8;
+    box-shadow: 0 8px 20px rgba(250, 204, 21, 0.15);
 }
 
 .flavor-card-img-container {
@@ -449,19 +465,26 @@ h1, h2, h3, .serif-font {
     box-shadow: 0 2px 4px rgba(0,0,0,0.2);
 }
 
-.selected-1 .selection-badge-1, 
+.selected-1 .selection-badge-1 {
+    display: block;
+    background: #b91c1c;
+    color: white;
+}
+
 .selected-2 .selection-badge-2 {
     display: block;
+    background: #facc15;
+    color: black;
 }
 
 .btn-add-half {
-    background: #000000 !important;
+    background: #b91c1c !important;
     color: white !important;
     transition: all 0.3s ease;
 }
 
 .btn-add-half:hover {
-    background: #1f2937 !important;
+    background: #991b1b !important;
     transform: translateY(-2px);
 }
 

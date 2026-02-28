@@ -1,5 +1,5 @@
 {
-  "name": "holy",
+  "name": "catellani",
   "version": "1.0.0",
   "description": "",
   "main": "script.js",
@@ -9,16 +9,16 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/JeanLTX/Holy.git"
+    "url": "git+https://github.com/JeanLTX/catellani.git"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "type": "commonjs",
   "bugs": {
-    "url": "https://github.com/JeanLTX/Holy/issues"
+    "url": "https://github.com/JeanLTX/catellani/issues"
   },
-  "homepage": "https://github.com/JeanLTX/Holy#readme",
+  "homepage": "https://github.com/JeanLTX/catellani#readme",
   "devDependencies": {
     "@tailwindcss/cli": "^4.1.18",
     "tailwindcss": "^4.1.18"

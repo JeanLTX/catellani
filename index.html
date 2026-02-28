@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <!-- Permite tracking/storage para funcionalidades essenciais -->
     <meta name="referrer" content="strict-origin-when-cross-origin">
-    <title>Holy - Pizza Napolitana - Cardápio Online</title>
+    <title>Catellani - Pizzaria - Cardápio Online</title>
 
     <!-- Favicons -->
 
@@ -29,16 +29,16 @@
     <header id="site-header" class="fixed top-0 left-0 right-0 z-50 bg-transparent transition-colors">
         <div class="max-w-3xl mx-auto px-4 h-16 flex items-center justify-between">
             <div class="flex items-center gap-5">
-                <h1 class="site-title text-2xl md:text-3xl font-bold text-black tracking-widest font-great-vibes pt-1">
-                    Holy</h1>
+                <h1 class="site-title text-2xl md:text-3xl font-bold text-white tracking-widest font-great-vibes pt-1">
+                    Catellani</h1>
             </div>
 
             <div class="relative">
                 <button onclick="toggleCartDrawer()"
                     class="p-2 hover:bg-white/10 rounded-full transition-colors relative">
-                    <i data-lucide="shopping-cart" class="site-cart-icon text-black w-6 h-6"></i>
+                    <i data-lucide="shopping-cart" class="site-cart-icon text-white w-6 h-6"></i>
                     <span id="header-cart-count"
-                        class="hidden absolute top-0 right-0 bg-orange-600 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
+                        class="hidden absolute top-0 right-0 bg-yellow-brand text-black-brand text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full">0</span>
                 </button>
             </div>
         </div>
@@ -49,9 +49,9 @@
         <!-- Imagem de fundo -->
         <picture class="absolute inset-0">
             <!-- Desktop -->
-            <source media="(min-width: 768px)" srcset="assets/bannerholy.webp">
+            <source media="(min-width: 768px)" srcset="assets/bannercatellani.webp">
             <!-- Mobile/Fallback -->
-            <img src="assets/bannerholymob.webp" alt="Banner Holy - Pizza Napolitana"
+            <img src="assets/bannercatellanimob.webp" alt="Banner Catellani - Pizzaria"
                 class="w-full h-full object-cover">
         </picture>
 
@@ -61,7 +61,7 @@
         <!-- Botão Fazer Pedido - Posição controlada via CSS responsivo (hero-cta-wrapper) -->
         <div class="hero-cta-wrapper">
             <button id="cta-order-btn"
-                class="cta-btn bg-orange-600 hover:bg-orange-700 text-white px-10 py-4 rounded-full text-xl font-bold flex items-center gap-2 shadow-2xl transition-all">
+                class="cta-btn bg-yellow-brand hover-bg-yellow-brand-hover text-black-brand px-10 py-4 rounded-full text-xl font-bold flex items-center gap-2 shadow-2xl transition-all">
                 <span>Fazer Pedido</span>
                 <i data-lucide="chevron-down" class="w-6 h-6"></i>
             </button>
@@ -92,7 +92,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10">
                 <!-- Coluna Esquerda: Informações e Horários -->
                 <div class="text-center md:text-left">
-                    <h3 class="text-2xl font-bold text-white mb-4 font-serif">Holy</h3>
+                    <h3 class="text-2xl font-bold text-white mb-4 font-serif">Catellani</h3>
                     <p class="text-gray-400 mb-6">As melhores pizzas da cidade, preparadas com tradição e qualidade.</p>
                     <div class="space-y-4 text-sm">
                         <div class="flex items-start justify-center md:justify-start gap-3">
@@ -126,7 +126,7 @@
                     Desenvolvido por <span
                         class="text-gray-400 group-hover:text-orange-500 transition-colors underline decoration-gray-700 underline-offset-4">CodeByJean</span>
                 </a>
-                <p>© 2026 Holy - Pizza Napolitana. Todos os direitos reservados.</p>
+                <p>© 2026 Catellani - Pizzaria. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
@@ -142,11 +142,11 @@
 
     <!-- FLOATING ACTION BUTTON (CARRINHO) -->
     <button id="cart-fab"
-        class="fixed bottom-6 right-6 bg-orange-600 text-white w-14 h-14 rounded-full shadow-lg flex items-center justify-center z-40"
+        class="fixed bottom-6 right-6 bg-yellow-brand text-black-brand w-14 h-14 rounded-full shadow-lg flex items-center justify-center z-40"
         onclick="toggleCartDrawer()">
         <i data-lucide="shopping-cart" class="w-6 h-6"></i>
         <span id="cart-fab-badge"
-            class="absolute -top-1 -right-1 bg-red-600 text-white text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white"
+            class="absolute -top-1 -right-1 bg-yellow-brand text-black-brand text-xs font-bold w-6 h-6 rounded-full flex items-center justify-center border-2 border-white"
             style="display: none;">0</span>
     </button>
 
@@ -282,7 +282,7 @@
         <div
             class="bg-white w-full h-full md:h-auto md:max-w-4xl md:rounded-3xl overflow-hidden shadow-2xl relative z-10 flex flex-col max-h-screen">
             <!-- Header -->
-            <div class="modal-header-fixed text-white p-6 flex justify-between items-center bg-black">
+            <div class="modal-header-fixed text-white p-6 flex justify-between items-center bg-red-600">
                 <div>
                     <h2 class="text-xl font-bold font-serif">Montar Meio a Meio</h2>
                     <p class="text-xs opacity-80">Selecione dois sabores para sua pizza</p>
